@@ -1,0 +1,106 @@
+-- [[ PRIVATE INTERNAL SCRIPT - ENCRYPTED LOGIC ]] --
+
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local ToggleBtn = Instance.new("TextButton")
+local SpeedInput = Instance.new("TextBox")
+local Title = Instance.new("TextLabel")
+local UIStroke = Instance.new("UIStroke")
+local UICorner = Instance.new("UICorner")
+
+-- // SECRET LAYER: Byte-shifting Obfuscation
+local function decrypt(data)
+local str = ""
+for _, v in pairs(data) do
+str = str .. string.char(v)
+end
+return str
+end
+
+-- Hidden keys for "Fireflies" and "RemoteEvent"
+local _k1 = {70, 105, 114, 101, 102, 108, 105, 101, 115}
+local _k2 = {82, 101, 109, 111, 116, 101, 69, 118, 101, 110, 116}
+
+ScreenGui.Name = "System_Interface"
+ScreenGui.Parent = game:GetService("CoreGui")
+
+MainFrame.Name = "MainContent"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+MainFrame.Position = UDim2.new(0.5, -75, 0.5, -60)
+MainFrame.Size = UDim2.new(0, 160, 0, 140)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+UICorner.CornerRadius = UDim.new(0, 10)
+UICorner.Parent = MainFrame
+
+UIStroke.Color = Color3.fromRGB(0, 255, 150) -- Cyber Green Neon
+UIStroke.Thickness = 2
+UIStroke.Parent = MainFrame
+
+Title.Parent = MainFrame
+Title.Size = UDim2.new(1, 0, 0, 35)
+Title.BackgroundTransparency = 1
+Title.Font = Enum.Font.Code
+Title.Text = "INTERNAL UI v2"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 14
+
+SpeedInput.Parent = MainFrame
+SpeedInput.Position = UDim2.new(0.1, 0, 0.35, 0)
+SpeedInput.Size = UDim2.new(0.8, 0, 0, 25)
+SpeedInput.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+SpeedInput.Text = "0.1"
+SpeedInput.PlaceholderText = "Interval..."
+SpeedInput.TextColor3 = Color3.fromRGB(255, 255, 255)
+SpeedInput.Font = Enum.Font.Code
+local inputCorner = Instance.new("UICorner", SpeedInput)
+
+ToggleBtn.Parent = MainFrame
+ToggleBtn.Position = UDim2.new(0.1, 0, 0.65, 0)
+ToggleBtn.Size = UDim2.new(0.8, 0, 0, 35)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+ToggleBtn.Text = "EXECUTE"
+ToggleBtn.Font = Enum.Font.Code
+ToggleBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleBtn.TextSize = 16
+local btnCorner = Instance.new("UICorner", ToggleBtn)
+
+-- // CORE LOGIC
+local active = false
+
+local function runProcess()
+local lp = game:GetService("Players").LocalPlayer
+local char = lp.Character
+if char then
+local f = char:FindFirstChild(decrypt(_k1))
+if f then
+local r = f:FindFirstChild(decrypt(_k2))
+if r then
+r:FireServer()
+end
+end
+end
+end
+
+ToggleBtn.MouseButton1Click:Connect(function()
+active = not active
+
+if active then  
+    ToggleBtn.Text = "STOP"  
+    ToggleBtn.BackgroundColor3 = Color3.fromRGB(150, 0, 0)  
+      
+    task.spawn(function()  
+        while active do  
+            runProcess()  
+            local delayTime = tonumber(SpeedInput.Text) or 0.1  
+            task.wait(delayTime)  
+        end  
+    end)  
+else  
+    ToggleBtn.Text = "EXECUTE"  
+    ToggleBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 40)  
+end
+
+end)
